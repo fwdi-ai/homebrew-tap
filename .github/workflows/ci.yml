@@ -1,0 +1,65 @@
+name: Verify Homebrew Formula
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-checksums:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check Ruby syntax and verify every release URL + SHA-256
+        run: |
+          set -euo pipefail
+          ruby -c Formula/fwdi.rb
+          python3 - <<'PY'
+          import hashlib, re, urllib.request
+          from pathlib import Path
+
+          text = Path("Formula/fwdi.rb").read_text(encoding="utf-8")
+          pairs = re.findall(r'url\s+"([^"]+)"\s+sha256\s+"([0-9a-f]{64})"', text)
+          assert len(pairs) == 4, f"Expected 4 platform binary URL+SHA256 pairs, found {len(pairs)}"
+          for url, expected in pairs:
+              print(f"Verifying {url} ...")
+              with urllib.request.urlopen(url, timeout=60) as resp:
+                  data = resp.read()
+              actual = hashlib.sha256(data).hexdigest()
+              assert actual == expected, f"SHA-256 mismatch for {url}: got {actual}, expected {expected}"
+              print(f"  OK ({len(data)} bytes, sha256={actual[:16]}...)")
+          PY
+
+  brew-install-smoke:
+    needs: verify-checksums
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Homebrew on Linux if needed
+        if: runner.os == 'Linux'
+        run: |
+          if ! command -v brew >/dev/null 2>&1; then
+            export PATH="/home/linuxbrew/.linuxbrew/bin:$PATH"
+            echo "/home/linuxbrew/.linuxbrew/bin" >> "$GITHUB_PATH"
+          fi
+          brew --version
+      - name: Install and test Formula/fwdi.rb via Homebrew
+        run: |
+          set -euo pipefail
+          brew install --formula ./Formula/fwdi.rb
+          brew test fwdi
+          fwdi version
+          fwdi doctor --offline

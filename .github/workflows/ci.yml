@@ -56,10 +56,11 @@ jobs:
             echo "/home/linuxbrew/.linuxbrew/bin" >> "$GITHUB_PATH"
           fi
           brew --version
-      - name: Install and test Formula/fwdi.rb via Homebrew
+      - name: Install and test fwdi-ai/tap/fwdi via Homebrew
         run: |
           set -euo pipefail
-          brew install --formula ./Formula/fwdi.rb
-          brew test fwdi
+          brew tap fwdi-ai/tap "$PWD"
+          brew install fwdi-ai/tap/fwdi
+          brew test fwdi-ai/tap/fwdi
           fwdi version
           fwdi doctor --offline

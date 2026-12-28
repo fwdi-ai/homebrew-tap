@@ -1,6 +1,6 @@
 # Forward Intelligence Homebrew Tap
 
-Official Homebrew tap for the [Forward Intelligence](https://www.forwardintelligence.ai) native CLI (`fwdi`).
+Official Homebrew tap for the [Forward Intelligence](https://fwdi.ai) native CLI (`fwdi`).
 
 ## Install
 
@@ -42,4 +42,4 @@ All release binaries, `SHA256SUMS`, Sigstore Cosign keyless bundles (`.sigstore.
 
 ## Documentation
 
-See the [Rust CLI & SDK documentation](https://www.forwardintelligence.ai/docs/rust-sdk-and-cli) for authentication (`fwdi auth login --browser`, service accounts, and keyless OIDC), output formats (`--output json|table|yaml`), and full command reference.
+See the [Rust CLI & SDK documentation](https://fwdi.ai/docs/sdk/rust/overview) for authentication (`fwdi auth login --browser`, service accounts, and keyless OIDC), output formats (`--output json|jsonl|table|text|yaml`), and full command reference.

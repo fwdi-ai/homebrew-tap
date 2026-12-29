@@ -3,7 +3,7 @@
 
 class Fwdi < Formula
   desc "Official Forward Intelligence native CLI"
-  homepage "https://www.forwardintelligence.ai/docs/rust-sdk-and-cli"
+  homepage "https://fwdi.ai/docs/sdk/rust/overview"
   version "0.2.3"
   license "Apache-2.0"
 

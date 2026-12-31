@@ -46,7 +46,7 @@ def render_formula(version: str, digests: dict[str, str]) -> str:
 
 class Fwdi < Formula
   desc "Official Forward Intelligence native CLI"
-  homepage "https://www.forwardintelligence.ai/docs/rust-sdk-and-cli"
+  homepage "https://fwdi.ai/docs/cli/overview"
   version "{clean_version}"
   license "Apache-2.0"
 

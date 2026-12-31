@@ -4,30 +4,30 @@
 class Fwdi < Formula
   desc "Official Forward Intelligence native CLI"
   homepage "https://www.forwardintelligence.ai/docs/rust-sdk-and-cli"
-  version "0.3.7"
+  version "0.3.8"
   license "Apache-2.0"
 
   on_macos do
     on_arm do
-      url "https://github.com/fwdi-ai/fwdi-rs/releases/download/v0.3.7/fwdi-darwin-arm64"
-      sha256 "69c9dd9a37c11cd14f50feaf1aa7d8100e1a163a458b7fb75e673586c57d20a8"
+      url "https://github.com/fwdi-ai/fwdi-rs/releases/download/v0.3.8/fwdi-darwin-arm64"
+      sha256 "48fbccad4d671b2336fdd246c275018f6588707bb5d608ad164eeffce4c70ca0"
     end
 
     on_intel do
-      url "https://github.com/fwdi-ai/fwdi-rs/releases/download/v0.3.7/fwdi-darwin-x86_64"
-      sha256 "4cd2275419fbc8a445d656e932fd979da22fa90aeddfb26e891fdaaaed74e6dd"
+      url "https://github.com/fwdi-ai/fwdi-rs/releases/download/v0.3.8/fwdi-darwin-x86_64"
+      sha256 "95554447060345510828b1381705fb31c65e0e43f89aee82bb521bacdafcf636"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/fwdi-ai/fwdi-rs/releases/download/v0.3.7/fwdi-linux-arm64"
-      sha256 "9a4d8f7d72a96b9f91132d337368acdd55a9147ef14ecca1333691094b5c2cb3"
+      url "https://github.com/fwdi-ai/fwdi-rs/releases/download/v0.3.8/fwdi-linux-arm64"
+      sha256 "bc7e944707f96ec82bd6f37524112bc2db80b8634d5966ba5aa85dd2e9e2b190"
     end
 
     on_intel do
-      url "https://github.com/fwdi-ai/fwdi-rs/releases/download/v0.3.7/fwdi-linux-x86_64"
-      sha256 "dc625ae6a8965527014b330d200853aeb3cdad9f112e576c01757e00eabc0edd"
+      url "https://github.com/fwdi-ai/fwdi-rs/releases/download/v0.3.8/fwdi-linux-x86_64"
+      sha256 "7ffd556271a0fd206066483eda306dcaada43e60aa641686cc8dfa24e6a74183"
     end
   end
 

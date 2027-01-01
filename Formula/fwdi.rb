@@ -4,30 +4,30 @@
 class Fwdi < Formula
   desc "Official Forward Intelligence native CLI"
   homepage "https://fwdi.ai/docs/cli/overview"
-  version "0.3.9"
+  version "0.4.0"
   license "Apache-2.0"
 
   on_macos do
     on_arm do
-      url "https://github.com/fwdi-ai/fwdi-rs/releases/download/v0.3.9/fwdi-darwin-arm64"
-      sha256 "746b92fcb7d6be8a7285e972f349524a4971427e574ec2936a6c27ab58a09bfc"
+      url "https://github.com/fwdi-ai/fwdi-rs/releases/download/v0.4.0/fwdi-darwin-arm64"
+      sha256 "4532f9c876e53df27017022b316b02424228ca1c8b493227910797eb50c56083"
     end
 
     on_intel do
-      url "https://github.com/fwdi-ai/fwdi-rs/releases/download/v0.3.9/fwdi-darwin-x86_64"
-      sha256 "52a50e94f38679308745a43a0b3cd087365fc343b27b7212c048a0921847915c"
+      url "https://github.com/fwdi-ai/fwdi-rs/releases/download/v0.4.0/fwdi-darwin-x86_64"
+      sha256 "10160c3dfae71e34d43a9c0e6a1a5f95367c84199c18b2fb9c3676a435b93f34"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/fwdi-ai/fwdi-rs/releases/download/v0.3.9/fwdi-linux-arm64"
-      sha256 "f632a090cde88cc477ae464dc71ff39582700856cbc7a1e0487ea159b03efd15"
+      url "https://github.com/fwdi-ai/fwdi-rs/releases/download/v0.4.0/fwdi-linux-arm64"
+      sha256 "201e9be55e933054a4de544984e6457fac742787a518f76cd05cc2dfa08b54c8"
     end
 
     on_intel do
-      url "https://github.com/fwdi-ai/fwdi-rs/releases/download/v0.3.9/fwdi-linux-x86_64"
-      sha256 "b6e36121707649aa70db487e5c1ad2aa3327c055cbcf1d8b61922ef60cee2881"
+      url "https://github.com/fwdi-ai/fwdi-rs/releases/download/v0.4.0/fwdi-linux-x86_64"
+      sha256 "e0a7965bf94b3f779782b332faafee9b43dc45c49e5c5cfe73922d6af5755045"
     end
   end
 
